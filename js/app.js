@@ -3,7 +3,7 @@
    ========================================================= */
 'use strict';
 (function () {
-  const ORDER = ['ringkasan', 'kualitas', 'pkb', 'tunggakan', 'kanal', 'insentif', 'simulasi', 'pbbkb', 'pappab', 'realisasi', 'metodologi'];
+  const ORDER = ['beranda', 'ringkasan', 'kualitas', 'pkb', 'tunggakan', 'kanal', 'insentif', 'simulasi', 'pbbkb', 'pappab', 'realisasi', 'metodologi', 'tentang'];
   if (window['chartjs-plugin-annotation']) { try { Chart.register(window['chartjs-plugin-annotation']); } catch (e) { } }
 
   function buildNav() {
@@ -20,13 +20,13 @@
 
   let lastId = null;
   function router() {
-    const full = (location.hash || '#ringkasan').slice(1);
+    const full = (location.hash || '#beranda').slice(1);
     const qi = full.indexOf('?');
     const id = qi >= 0 ? full.slice(0, qi) : full;
     // terapkan parameter URL hanya bila berasal dari luar (link dibagikan / bookmark), bukan dari tulisan router sendiri
     if (qi >= 0 && full !== BK._lastHash) BK.queryToState(full.slice(qi + 1));
-    const page = BK.pages[id] || BK.pages.ringkasan;
-    const pid = BK.pages[id] ? id : 'ringkasan';
+    const page = BK.pages[id] || BK.pages.beranda;
+    const pid = BK.pages[id] ? id : 'beranda';
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.id === pid));
     const main = document.getElementById('main');
     const keepScroll = lastId === pid ? window.scrollY : 0;
@@ -34,7 +34,7 @@
     BK._pageEntry = lastId !== pid;
     BK.destroyCharts(); BK.tip.hide();
     BK.applyChartDefaults();
-    try { page.render(main); if (BK.ANIM && BK.ANIM[pid]) { try { BK.ANIM[pid](main); } catch (ae) { console.error('Animasi gagal:', ae); } } if (BK.renderGlossary) BK.renderGlossary(main); }
+    try { page.render(main); if (BK.ANIM && BK.ANIM[pid]) { try { BK.ANIM[pid](main); } catch (ae) { console.error('Animasi gagal:', ae); } } if (BK.renderGlossary) BK.renderGlossary(main); if (BK.renderSiteFooter) BK.renderSiteFooter(main); }
     catch (e) { console.error(e); main.innerHTML = `<div class="insight crit"><h3>Halaman gagal dirender</h3><p>${BK.esc(e.message)}</p><p class="note">Periksa apakah struktur sheet sesuai dengan buku kerja latihan.</p></div>`; }
     document.title = `${page.title} — Dashboard Analitik Pajak Daerah`;
     if (BK.applyLook) BK.applyLook(pid);
@@ -124,16 +124,22 @@
     try { if (sessionStorage.getItem('bk-splash')) return; } catch (e) { }
     const back = document.getElementById('modalBack'), m = document.getElementById('modal');
     m.innerHTML = `<div class="splash">
-      <div class="splash-mark">PD</div>
+            <img src="img/logo-widyatama-si.png" alt="Universitas Widyatama — Program Studi Sistem Informasi" class="splash-logo lg-light"><img src="img/logo-widyatama-si-light.png" alt="" class="splash-logo lg-dark">
       <h2>Dashboard Analitik Pajak Daerah</h2>
       <p>Setiap modul dilengkapi animasi data dengan <b>narasi suara</b> yang menjelaskan cara membaca grafik, temuan tiap langkah, serta kesimpulan dan rekomendasi.</p>
       <div class="splash-btns"><button class="btn primary" id="spStart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Mulai dengan narasi suara</button><button class="btn" id="spMute">Tanpa suara</button></div>
+      <p class="note">Dikembangkan oleh ${BK.esc(BK.DEV ? BK.DEV.nama : '')} — ${BK.esc(BK.DEV ? BK.DEV.afiliasi : '')}</p>
       <p class="note">Mode narasi: <b>${V.pref.mode === 'lengkap' ? 'Lengkap' : 'Ringkas'}</b> — dapat diubah pada tombol di bawah setiap animasi atau menu Tampilan.</p>
     </div>`;
     back.hidden = false; back.classList.add('splash-back');
     const close = () => { back.hidden = true; back.classList.remove('splash-back'); try { sessionStorage.setItem('bk-splash', '1'); } catch (e) { } };
     back.onclick = null;
-    m.querySelector('#spStart').onclick = () => { close(); const a = BK.anims[0]; if (a) { const card = document.querySelector('.anim-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); a.narrate(); } };
+    m.querySelector('#spStart').onclick = () => {
+      close();
+      const a = BK.anims[0];
+      if (a) { const card = document.querySelector('.anim-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); a.narrate(); }
+      else { location.hash = '#ringkasan'; } // Beranda tidak berisi animasi → buka Ringkasan, narasi berjalan otomatis
+    };
     m.querySelector('#spMute').onclick = () => { close(); BK.voice.set('auto', 0); BK.toast('Narasi otomatis dimatikan. Tekan putar pada animasi bila ingin mendengar narasi; aktifkan lagi di menu Tampilan.', 6000); };
   }
 

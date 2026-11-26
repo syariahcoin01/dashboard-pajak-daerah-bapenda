@@ -1,10 +1,10 @@
 /* Service worker — cache-first untuk seluruh aset aplikasi (offline penuh) */
-const CACHE = 'bk-dashboard-v6';
+const CACHE = 'bk-dashboard-v7';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
   './vendor/chart.umd.min.js', './vendor/chartjs-plugin-annotation.min.js', './vendor/xlsx.full.min.js',
-  './data/workbook.js', './js/core.js', './js/clean.js', './js/pages-a.js', './js/pages-b.js', './js/pages-c.js', './js/voice.js', './js/anim.js', './js/pages-d.js', './js/pages-e.js', './js/glossary.js', './js/photos.js', './js/app.js',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
+  './data/workbook.js', './js/core.js', './js/clean.js', './js/pages-a.js', './js/pages-b.js', './js/pages-c.js', './js/voice.js', './js/anim.js', './js/pages-d.js', './js/pages-e.js', './js/pages-f.js', './js/glossary.js', './js/photos.js', './js/app.js',
+  './img/logo-widyatama-si.png', './img/logo-widyatama-si-light.png', './img/logo-widyatama-emblem.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PHOTO_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

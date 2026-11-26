@@ -23,7 +23,7 @@
     { f: 'Pasar Terapung Lok Baintan Martapura.jpg', t: 'Pasar Terapung Lok Baintan', a: 'Midori', l: 'CC BY-SA', pos: '50% 50%' }
   ].map(p => Object.assign(p, { url: C(p.f), page: P(p.f) }));
   // foto per halaman (tema yang selaras dengan isi)
-  BK.PAGE_PHOTO = { ringkasan: 0, kualitas: 1, pkb: 2, tunggakan: 3, kanal: 4, insentif: 5, simulasi: 6, pbbkb: 7, pappab: 8, realisasi: 9, metodologi: 10 };
+  BK.PAGE_PHOTO = { beranda: 0, tentang: 4, ringkasan: 10, kualitas: 1, pkb: 2, tunggakan: 3, kanal: 4, insentif: 5, simulasi: 6, pbbkb: 7, pappab: 8, realisasi: 9, metodologi: 2 };
 
   /* ---------- Preferensi tampilan ---------- */
   const DEF = { photos: 1, intensity: 22, own: 0 };
